@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUGBUSTERS | Pracovní verze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root{
+--primary:#d71920;
+--primary-dark:#b40f18;
+--black:#111;
+--white:#fff;
+--gray:#666;
+--light:#f7f7f7;
+--shadow:0 15px 40px rgba(0,0,0,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Roboto,sans-serif;color:#111;line-height:1.6}
+.container{width:min(1320px,92%);margin:auto}
+header{position:fixed;top:0;width:100%;background:#ffffff;backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06);box-shadow:0 10px 35px rgba(0,0,0,.08);z-index:999}
+header .container{display:flex;justify-content:space-between;align-items:center;height:90px}
+
+.logo{
+display:flex;
+align-items:center;
+flex-shrink:0;
+text-decoration:none;
+}
+.logo img{
+width:220px;
+height:auto;
+display:block;
+object-fit:contain;
+}
+@media(max-width:992px){
+.logo img{width:170px;}
+}
+
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{text-decoration:none;color:#111}
+.phone-btn,.btn-red{background:var(--primary);color:#fff;padding:14px 24px;border-radius:30px;text-decoration:none}
+.menu-toggle{
+display:none;
+width:50px;
+height:50px;
+border:none;
+background:none;
+cursor:pointer;
+padding:0;
+}
+
+.menu-toggle span{
+display:block;
+width:28px;
+height:3px;
+margin:6px auto;
+background:#111;
+border-radius:5px;
+transition:.35s;
+}
+
+.menu-toggle.active span:nth-child(1){
+    transform:translateY(9px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-toggle.active span:nth-child(3){
+    transform:translateY(-9px) rotate(-45deg);
+}
+
+
+.quote-btn,.btn-outline{border:2px solid var(--primary);padding:12px 24px;border-radius:30px;text-decoration:none;color:var(--primary)}
+.hero{min-height:100vh;background:#111 url('img/hero-bg.jpg') center/cover no-repeat;display:flex;align-items:center;position:relative}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35))}
+.hero-wrapper{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero-content{color:#fff}
+.hero h1{font-family:Oswald,sans-serif;font-size:90px;line-height:1}
+.hero h1 span,.hero h2 span{color:var(--primary)}
+.hero-buttons{display:flex;gap:15px;margin-top:30px}
+section{padding:100px 0}
+.section-title{text-align:center;margin-bottom:60px}
+.services{background:#f7f7f7}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.service-card{background:#fff;padding:35px;border-radius:20px;box-shadow:var(--shadow)}
+.why-us .container,.contact-wrapper{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}
+.stats-grid,.pricing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.stat-card,.price-card,.info-card,.faq-item{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:30px}
+.footer{background:#111;color:#fff;padding:70px 0}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+@media(max-width:992px){
+
+.hero-wrapper,
+.why-us .container,
+.contact-wrapper,
+.services-grid,
+.pricing-grid,
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+display:none;
+}
+
+.phone-btn{
+display:none;
+}
+
+.menu-toggle{
+display:block;
+}
+
+header .container{
+height:78px;
+}
+
+.logo img{
+width:170px;
+}
+
+}
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:420px 1fr;
+gap:50px;
+align-items:start;
+}
+.contact-form{
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+.contact-form input,
+.contact-form textarea{
+width:100%;
+padding:18px 22px;
+border:1px solid #ddd;
+border-radius:14px;
+font-size:16px;
+font-family:inherit;
+transition:.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+outline:none;
+border-color:#d71920;
+box-shadow:0 0 0 4px rgba(215,25,32,.12);
+}
+.contact-form textarea{resize:vertical;}
+.contact-form button{
+align-self:flex-start;
+cursor:pointer;
+border:none;
+}
+
+
+.contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+.contact-left h2{font-family:Oswald,sans-serif;font-size:56px;line-height:1;margin-bottom:20px}
+.contact-left p{font-size:20px;color:#555;margin-bottom:25px}
+.contact-left ul{padding-left:20px;line-height:2}
+.contact-box{background:#fff;padding:35px;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.modern-form input,.modern-form textarea{width:100%;padding:16px;border:1px solid #ddd;border-radius:14px;font-size:16px;font-family:inherit}
+.modern-form textarea{margin-bottom:20px;resize:vertical}
+.modern-form input:focus,.modern-form textarea:focus{outline:none;border-color:#d71920;box-shadow:0 0 0 3px rgba(215,25,32,.15)}
+@media(max-width:992px){.contact-layout,.grid2{grid-template-columns:1fr}.contact-left h2{font-size:42px}}
+
+@media(max-width:992px){
+
+nav{
+    position:fixed;
+    top:78px;
+    left:-100%;
+    width:100%;
+    height:calc(100vh - 78px);
+    background:#fff;
+    transition:.35s;
+    padding:40px;
+    display:block;
+}
+
+nav.active{
+    left:0;
+}
+
+nav ul{
+    flex-direction:column;
+    gap:25px;
+}
+
+nav a{
+    font-size:24px;
+    font-weight:600;
+}
+
+}
+
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<a href="#" class="logo">
+
+    <img src="img/logo.webp" alt="BUGBUSTERS">
+
+</a>
+<nav>
+<ul>
+<li><a href="#">Úvod</a></li>
+<li><a href="#services">Služby</a></li>
+<li><a href="#about">O nás</a></li>
+<li><a href="#process">Jak to funguje</a></li>
+<li><a href="#prices">Ceník</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#contact">Kontakt</a></li>
+</ul>
+</nav>
+
+<button class="menu-toggle" aria-label="Menu">
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+</button>
+
+
+<a class="phone-btn" href="tel:+420608123456">+420 608 123 456</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-wrapper">
+<div class="hero-content">
+<p>Profesionální dezinsekce</p>
+<h1>LIKVIDACE <span>ŠTĚNIC</span></h1>
+<h2>RYCHLE. <span>ÚČINNĚ.</span> BEZPEČNĚ.</h2>
+<p>Specializujeme se na profesionální likvidaci štěnic, švábů a dalšího hmyzu po celé České republice.</p>
+<div class="hero-buttons">
+<a href="#contact" class="btn-red">OBJEDNAT ZÁSAH</a>
+<a href="#process" class="btn-outline">JAK TO FUNGUJE</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="services" class="services">
+<div class="container">
+<div class="section-title"><h2>Naše služby</h2></div>
+<div class="services-grid">
+<div class="service-card"><h3>Likvidace štěnic</h3></div>
+<div class="service-card"><h3>Likvidace švábů</h3></div>
+<div class="service-card"><h3>Likvidace blech</h3></div>
+<div class="service-card"><h3>Preventivní ochrana</h3></div>
+<div class="service-card"><h3>Firemní objekty</h3></div>
+<div class="service-card"><h3>Pravidelný servis</h3></div>
+</div>
+</div>
+</section>
+
+<section id="about" class="why-us"><div class="container"><div><h2>Proč BUGBUSTERS</h2><p>Moderní technologie, certifikovaní technici a diskrétní zásahy.</p></div><div class="stats-grid"><div class="stat-card">2500+ zásahů</div><div class="stat-card">98% zákazníků</div><div class="stat-card">24/7</div><div class="stat-card">10+ let</div></div></div></section>
+
+<section id="process"><div class="container"><div class="section-title"><h2>Jak probíhá zásah</h2></div></div></section>
+
+<section id="prices"><div class="container"><div class="section-title"><h2>Ceník</h2></div><div class="pricing-grid"><div class="price-card">Byt od 2 490 Kč</div><div class="price-card">Byt 2+1 od 3 490 Kč</div></div></div></section>
+
+<section id="faq"><div class="container"><div class="section-title"><h2>FAQ</h2></div><div class="faq-item">Jak dlouho trvá zásah?</div></div></section>
+
+<section id="contact" style="background:#f7f7f7;">
+<div class="container">
+<div class="contact-layout">
+<div class="contact-left">
+<h2>Nezávazná<br>poptávka</h2>
+<p>Vyplňte formulář a náš technik vás bude kontaktovat co nejdříve.</p>
+<ul>
+<li>Likvidace štěnic</li>
+<li>Likvidace švábů</li>
+<li>Likvidace blech</li>
+<li>Dezinsekce bytů a domů</li>
+<li>Pohotovost 24/7</li>
+</ul>
+</div>
+
+<div class="contact-box">
+<form action="https://formspree.io/f/TVOJE_ID" method="POST" class="modern-form">
+<div class="grid2">
+<input type="text" name="name" placeholder="Vaše jméno" required>
+<input type="tel" name="phone" placeholder="Telefon">
+<input type="email" name="email" placeholder="E-mail" required>
+<input type="text" name="city" placeholder="Město / lokalita">
+</div>
+<textarea name="message" rows="7" placeholder="Napište nám detaily..." required></textarea>
+<button type="submit" class="btn-red">ODESLAT POPTÁVKU</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div>BUGBUSTERS</div><div>Menu</div><div>Služby</div><div>Kontakt</div></div></div></footer>
+
+
+<script>
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("nav");
+
+menuToggle.addEventListener("click", () => {
+    menuToggle.classList.toggle("active");
+    nav.classList.toggle("active");
+    document.body.classList.toggle("menu-open");
+});
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+        menuToggle.classList.remove("active");
+        document.body.classList.remove("menu-open");
+    });
+});
+</script>
+
+</body>
+</html>
